@@ -11,7 +11,7 @@ export const SITE = {
   /** Set this once the repository is public. Links and clone commands appear with it. */
   repo: "https://github.com/ticketbooth-app/ticketbooth",
   /** Set to true only after `npm view @ticketbooth-app/ticketbooth` shows your own package. */
-  published: false,
+  published: true,
 }
 
 export const installCommands = SITE.published
