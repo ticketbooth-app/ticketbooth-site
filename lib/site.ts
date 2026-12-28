@@ -10,12 +10,12 @@ export const SITE = {
     "Agent-first ticket tracking: AI agents work tickets kept as YAML in your repo, and you steer from a local board.",
   /** Set this once the repository is public. Links and clone commands appear with it. */
   repo: "https://github.com/ticketbooth-app/ticketbooth",
-  /** Set to true only after `npm view ticketbooth` shows your own package. */
+  /** Set to true only after `npm view @ticketbooth-app/ticketbooth` shows your own package. */
   published: false,
 }
 
 export const installCommands = SITE.published
-  ? ["npm install -g ticketbooth"]
+  ? ["npm install -g @ticketbooth-app/ticketbooth"]
   : [`git clone ${SITE.repo || "<repository-url>"} ticketbooth`, "cd ticketbooth", "pnpm install && pnpm build && npm link"]
 
 export const DOCS = [

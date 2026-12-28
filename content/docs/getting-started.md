@@ -109,7 +109,7 @@ Tickets now branch, merge and get reviewed with your code.
 ## Uninstall
 
 ```sh
-npm uninstall -g ticketbooth
+npm uninstall -g @ticketbooth-app/ticketbooth
 ```
 
 Your projects keep their `.ticketbooth/` folders. Delete `~/.ticketbooth` to remove the watched list, settings and database.
