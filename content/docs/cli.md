@@ -34,6 +34,9 @@ ticketbooth list --feature "Offline maps"
 ticketbooth list --text download              # title, description or id
 ticketbooth list --all --limit 500            # including finished
 ticketbooth show TRL-3                        # the ticket file
+ticketbooth show TRL-3 --json                 # with blockers and allowed moves
+ticketbooth next                              # what to work on
+ticketbooth list --json                       # for scripts and agents
 ```
 
 ## Create
@@ -85,6 +88,15 @@ Prints JSON, so it pipes into other tools. See [Queries and export](/docs/querie
 | `mcp [dir...]` | Start the MCP server on stdio |
 | `skill install [dir]` | Install the agent skill, by default in `~/.claude/skills` |
 | `--version`, `--help` | Version and help |
+
+## Watch for changes
+
+```sh
+ticketbooth watch                 # one line for each change, until stopped
+ticketbooth watch --project TRL
+ticketbooth watch --ignore ai     # leave out what agents did
+ticketbooth watch --json
+```
 
 ## Exit codes
 

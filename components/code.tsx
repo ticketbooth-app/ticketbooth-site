@@ -1,13 +1,12 @@
 import { BracketsCurly, FileText, Terminal } from "@phosphor-icons/react/ssr"
-import hljs from "highlight.js/lib/common"
+import { highlight } from "@/lib/highlight"
 import { CopyButton } from "./copy"
 
 const ICONS = { sh: Terminal, yaml: FileText, json: BracketsCurly, sql: FileText }
 const LABELS = { sh: "Terminal", yaml: "YAML", json: "JSON", sql: "SQL", md: "Markdown" }
 
 export function Code({ code, lang = "sh", title }: { code: string; lang?: string; title?: string }) {
-  // highlight.js escapes the code it is given; a language it does not know stays plain.
-  const html = hljs.getLanguage(lang) && lang !== "text" ? hljs.highlight(code, { language: lang }).value : null
+  const html = highlight(code, lang)
   const Icon = ICONS[lang as keyof typeof ICONS] ?? FileText
   return (
     <figure className="bg-card min-w-0 overflow-hidden rounded-lg border shadow-xs">

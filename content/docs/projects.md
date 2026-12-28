@@ -25,7 +25,7 @@ The app looks for the project's own icon, such as an app icon set, `icon.png` or
 
 ## Documents
 
-Markdown and PDF files are listed on the Info tab and sorted into PRD, Architecture, UI spec, Specs, Plans and Guides by their names. PDFs are listed but not previewed.
+The PRD, architecture notes, UI spec and other documents in a project are listed on its Info tab. See [Specs and documents](/docs/specs/).
 
 ## Git
 

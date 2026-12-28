@@ -23,6 +23,10 @@ Web pages you visit and repositories you did not write are treated as untrusted:
 
 > Do not put it behind a public proxy or bind it to another address.
 
+## Ticket text reaches agents
+
+Descriptions and comments are read by agents, and with [channels](/docs/ai-agents/) turned on, new comments are pushed into the session. Treat tickets from a repository you do not trust like any other text in it.
+
 ## An agent has your permissions
 
 The MCP server offers no delete tool and records changes as `ai`, but an agent that can run commands can edit files like you can. Review its ticket changes as you review its code.

@@ -23,6 +23,15 @@ ticketbooth --help
 
 If the shell cannot find `ticketbooth`, make sure npm's global `bin` folder is on your `PATH`. `npm prefix -g` prints the folder that contains it.
 
+## Connect your agent
+
+```sh
+claude mcp add --scope user ticketbooth -- ticketbooth mcp
+ticketbooth skill install
+```
+
+Then ask it to "set up ticketbooth here and plan the PRD as tickets". Any MCP client can run `ticketbooth mcp`; see [AI agents](/docs/ai-agents/). Everything below can also be done by hand.
+
 ## Set up your first project
 
 Go to the project's folder and run `init`:

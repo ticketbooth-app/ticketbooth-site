@@ -1,6 +1,6 @@
 import Link from "next/link"
 import {
-  ArrowRight, BookOpen, ChartLineDown, CloudSlash, Database, DownloadSimple, FlowArrow, GitBranch, GitMerge, Kanban,
+  ArrowRight, BookOpen, ChartLineDown, CloudSlash, Database, DownloadSimple, Files, FlowArrow, GitBranch, GitMerge, Kanban,
   LinkSimple, ListChecks, Lock, PaintBrush, Robot, Stack, Terminal, UserCircleMinus, UsersThree,
 } from "@phosphor-icons/react/ssr"
 import { Button } from "@/components/ui/button"
@@ -44,14 +44,14 @@ export default function Home() {
     <main className="flex flex-col gap-24 pb-24">
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-4 pt-16 text-center md:pt-24">
         <p className="text-muted-foreground flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
-          <Terminal className="text-brand" aria-hidden /> Free and open source · command line, web board and MCP
+          <Terminal className="text-brand" aria-hidden /> Free and open source · built for AI agents first
         </p>
         <h1 className="font-heading max-w-3xl text-4xl font-extrabold tracking-tight text-balance md:text-6xl">
-          Your tickets belong in your repository
+          Ticket tracking your AI agent can run
         </h1>
         <p className="text-muted-foreground font-heading max-w-2xl text-lg text-balance">
-          One command launches a local board with Jira-style epics, stories and sprints, stored as YAML files next to
-          your code. They branch and merge with it, and your AI agents can work them.
+          Your agent picks the next task, reads the specs, moves the ticket and says what it did. You steer from a
+          local board. Tickets are YAML files in your repository.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Button asChild size="lg"><Link href="/docs/getting-started/"><DownloadSimple data-icon="inline-start" /> Get started</Link></Button>
@@ -61,6 +61,17 @@ export default function Home() {
           {Object.keys(TYPES).map((t) => <li key={t}><Kind kind="type" name={t} /></li>)}
         </ul>
         <Shot name="board" alt="A sprint board with To Do, In Progress, In Review and Done columns" className="mt-4" />
+      </section>
+
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
+        <Heading icon={Robot} title="Built for agents first">
+          Over MCP an agent sets up the project, asks what is next, reads the PRD, follows your workflow and records its
+          work. Move a card or leave a comment and it hears about it; the board animates whatever it does.
+        </Heading>
+        <div className="flex min-w-0 flex-col gap-3">
+          <Code title="Connect Claude Code" code={"claude mcp add --scope user ticketbooth -- ticketbooth mcp\nticketbooth skill install"} />
+          <p className="text-muted-foreground font-heading flex items-center gap-2 text-sm"><ArrowRight aria-hidden /> Any MCP client can run <code className="font-mono">ticketbooth mcp</code>.</p>
+        </div>
       </section>
 
       <section id="how" className="mx-auto grid w-full max-w-6xl scroll-mt-20 items-center gap-10 px-4 lg:grid-cols-2">
@@ -92,14 +103,14 @@ export default function Home() {
       </section>
 
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
-        <Heading icon={Robot} title="Made for working with agents">
-          The MCP server lets an agent find the next ticket, move it through your workflow and leave a comment saying
-          what it did. Writes are locked per project, so agents and people do not overwrite each other.
-        </Heading>
-        <div className="flex min-w-0 flex-col gap-3">
-          <Code title="Connect Claude Code" code={"claude mcp add --scope user ticketbooth -- ticketbooth mcp\nticketbooth skill install"} />
-          <p className="text-muted-foreground font-heading flex items-center gap-2 text-sm"><ArrowRight aria-hidden /> Any MCP client can run <code className="font-mono">ticketbooth mcp</code>.</p>
+        <div className="flex min-w-0 flex-col gap-6">
+          <Heading icon={Files} title="Your specs, beside the work">
+            The PRD, architecture notes, UI spec and plans already in your project are found, grouped and readable on its
+            Info tab. Nothing to import or configure.
+          </Heading>
+          <Button asChild variant="outline" className="self-start"><Link href="/docs/specs/">Which files are loaded <ArrowRight data-icon="inline-end" /></Link></Button>
         </div>
+        <Shot name="info" alt="A project's Info tab listing its PRD, architecture and UI spec documents" />
       </section>
 
       <section className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4">
@@ -121,7 +132,7 @@ export default function Home() {
       <section className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4">
         <h2 className="font-heading flex items-center justify-center gap-2 text-2xl font-bold"><GitBranch className="text-brand" aria-hidden /> Try it on one project</h2>
         <Code title="Install (Node.js 22.18 or later)" code={installCommands.join("\n")} />
-        <Code title="In your project" code={"ticketbooth init\nticketbooth import\nticketbooth"} />
+        <Code title="In your project" code={"claude mcp add --scope user ticketbooth -- ticketbooth mcp\nticketbooth init\nticketbooth"} />
         <Button asChild size="lg" className="self-center"><Link href="/docs/getting-started/">Read the docs <ArrowRight data-icon="inline-end" /></Link></Button>
       </section>
     </main>

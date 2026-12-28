@@ -2,6 +2,14 @@ Launch it with `ticketbooth`. It opens in your browser at `http://127.0.0.1:4321
 
 To see one project only, name its folder: `ticketbooth ~/code/api`. It opens on that project, and takes the next free port if the usual one is busy.
 
+## Live updates
+
+Pages update by themselves when tickets change on disk, whoever changed them: you, an agent, the command line, an editor or `git pull`. This covers every watched project.
+
+On the board and backlog, moved tickets slide to their new place, new ones fade in and changed ones are outlined. A short message says what an agent or a file edit did. If a description changes while you are editing it, you are warned before saving over it.
+
+With your system set to reduce motion, pages still update but nothing moves.
+
 ## All projects
 
 Every watched project with its progress, technology and latest commit date.
@@ -56,7 +64,7 @@ A burndown of the active sprint, open tickets by status, type, priority and seve
 
 ## Info
 
-The description from your README, version and bundle ids, branch, remote, commits and uncommitted files, dependencies, and the project's documents (PRD, architecture, UI spec, plans) with a reader. Set the stage, next step and notes here.
+The description from your README, version and bundle ids, branch, remote, commits and uncommitted files, dependencies, and the project's [specs and documents](/docs/specs/) (PRD, architecture, UI spec, plans) with a reader. Set the stage, next step and notes here.
 
 ## Workflow
 

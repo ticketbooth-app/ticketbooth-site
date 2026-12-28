@@ -1,5 +1,5 @@
 import {
-  BracketsCurly, Database, Lightbulb, Question, Sliders, Stack, UsersThree, DownloadSimple, FlowArrow, GearSix, GitBranch, Kanban, LinkSimple, Robot,
+  BracketsCurly, Database, Files, Lightbulb, Question, Sliders, Stack, UsersThree, DownloadSimple, FlowArrow, GearSix, GitBranch, Kanban, LinkSimple, Robot,
   ShieldCheck, SquaresFour, Terminal, Wrench,
 } from "@phosphor-icons/react/ssr"
 
@@ -7,7 +7,7 @@ export const SITE = {
   name: "Ticketbooth",
   tagline: "Jira-style tickets that live in your repository",
   description:
-    "A command-line tool that launches a local board for tickets kept as YAML in your repo, with an MCP server for AI agents.",
+    "Agent-first ticket tracking: AI agents work tickets kept as YAML in your repo, and you steer from a local board.",
   /** Set this once the repository is public. Links and clone commands appear with it. */
   repo: "",
   /** Set to true only after `npm view ticketbooth` shows your own package. */
@@ -21,6 +21,7 @@ export const installCommands = SITE.published
 export const DOCS = [
   { group: "Start here", pages: [
     { slug: "getting-started", title: "Getting started", icon: DownloadSimple },
+    { slug: "ai-agents", title: "AI agents and MCP", icon: Robot },
     { slug: "tickets", title: "Tickets and files", icon: BracketsCurly },
   ] },
   { group: "Guides", pages: [
@@ -33,10 +34,10 @@ export const DOCS = [
     { slug: "web-app", title: "Web app", icon: Kanban },
     { slug: "workflow", title: "Workflow", icon: FlowArrow },
     { slug: "sprints-and-links", title: "Sprints and links", icon: LinkSimple },
+    { slug: "specs", title: "Specs and documents", icon: Files },
     { slug: "import", title: "Importing markdown", icon: GitBranch },
   ] },
   { group: "Extending", pages: [
-    { slug: "ai-agents", title: "AI agents and MCP", icon: Robot },
     { slug: "queries", title: "Queries and export", icon: Database },
     { slug: "settings", title: "Settings and branding", icon: GearSix },
   ] },

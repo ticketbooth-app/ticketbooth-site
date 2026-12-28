@@ -1,3 +1,7 @@
+## Is it for people or for AI agents?
+
+Agents first: they can do the whole loop, from setting up a project to closing a ticket. The board and the command line are there for you to watch, plan and steer.
+
 ## Do I need git?
 
 No. Any folder works. Git is what lets you share and review tickets.
