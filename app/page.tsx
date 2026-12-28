@@ -44,14 +44,14 @@ export default function Home() {
     <main className="flex flex-col gap-24 pb-24">
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-4 pt-16 text-center md:pt-24">
         <p className="text-muted-foreground flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
-          <Terminal className="text-brand" aria-hidden /> Open source · command line, web board and MCP
+          <Terminal className="text-brand" aria-hidden /> Free and open source · command line, web board and MCP
         </p>
         <h1 className="font-heading max-w-3xl text-4xl font-extrabold tracking-tight text-balance md:text-6xl">
           Your tickets belong in your repository
         </h1>
         <p className="text-muted-foreground font-heading max-w-2xl text-lg text-balance">
-          Jira-style epics, stories and sprints, stored as YAML files next to your code. They branch and merge with it,
-          and your AI agents can work them.
+          One command launches a local board with Jira-style epics, stories and sprints, stored as YAML files next to
+          your code. They branch and merge with it, and your AI agents can work them.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Button asChild size="lg"><Link href="/docs/getting-started/"><DownloadSimple data-icon="inline-start" /> Get started</Link></Button>
@@ -121,7 +121,7 @@ export default function Home() {
       <section className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4">
         <h2 className="font-heading flex items-center justify-center gap-2 text-2xl font-bold"><GitBranch className="text-brand" aria-hidden /> Try it on one project</h2>
         <Code title="Install (Node.js 22.18 or later)" code={installCommands.join("\n")} />
-        <Code title="In your project" code={"ticketbooth init\nticketbooth import\nticketbooth serve"} />
+        <Code title="In your project" code={"ticketbooth init\nticketbooth import\nticketbooth"} />
         <Button asChild size="lg" className="self-center"><Link href="/docs/getting-started/">Read the docs <ArrowRight data-icon="inline-end" /></Link></Button>
       </section>
     </main>

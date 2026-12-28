@@ -1,5 +1,5 @@
 import {
-  BracketsCurly, Database, DownloadSimple, FlowArrow, GearSix, GitBranch, Kanban, LinkSimple, Robot,
+  BracketsCurly, Database, Lightbulb, Question, Sliders, Stack, UsersThree, DownloadSimple, FlowArrow, GearSix, GitBranch, Kanban, LinkSimple, Robot,
   ShieldCheck, SquaresFour, Terminal, Wrench,
 } from "@phosphor-icons/react/ssr"
 
@@ -7,7 +7,7 @@ export const SITE = {
   name: "Ticketbooth",
   tagline: "Jira-style tickets that live in your repository",
   description:
-    "File-based tickets as YAML in your repo, with a command line, a local web board and an MCP server for AI agents.",
+    "A command-line tool that launches a local board for tickets kept as YAML in your repo, with an MCP server for AI agents.",
   /** Set this once the repository is public. Links and clone commands appear with it. */
   repo: "",
   /** Set to true only after `npm view ticketbooth` shows your own package. */
@@ -23,6 +23,11 @@ export const DOCS = [
     { slug: "getting-started", title: "Getting started", icon: DownloadSimple },
     { slug: "tickets", title: "Tickets and files", icon: BracketsCurly },
   ] },
+  { group: "Guides", pages: [
+    { slug: "multiple-projects", title: "Multiple projects", icon: Stack },
+    { slug: "teams", title: "Working in a team", icon: UsersThree },
+    { slug: "recipes", title: "Everyday recipes", icon: Lightbulb },
+  ] },
   { group: "Using it", pages: [
     { slug: "cli", title: "Command line", icon: Terminal },
     { slug: "web-app", title: "Web app", icon: Kanban },
@@ -36,9 +41,11 @@ export const DOCS = [
     { slug: "settings", title: "Settings and branding", icon: GearSix },
   ] },
   { group: "Reference", pages: [
+    { slug: "config", title: "config.json", icon: Sliders },
     { slug: "projects", title: "Project detection", icon: SquaresFour },
     { slug: "security", title: "Security", icon: ShieldCheck },
     { slug: "troubleshooting", title: "Troubleshooting", icon: Wrench },
+    { slug: "faq", title: "Questions", icon: Question },
   ] },
 ]
 

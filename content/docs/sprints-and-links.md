@@ -1,31 +1,54 @@
 ## Sprints
 
-A project has at most one active sprint. Sprints are stored in `.ticketbooth/sprints.yaml`.
+A sprint is a fixed period with a set of tickets. A project has at most one active sprint. Sprints are optional: without one, the board shows every ticket.
 
-1. Create a sprint on the Backlog tab, or with `ticketbooth sprint create`
-2. Add tickets by dragging them in, or `ticketbooth set TRL-3 sprint=1`
-3. Start it. It runs 14 days unless you set dates
-4. Complete it. Unfinished tickets move to the next sprint (web) or back to the backlog (CLI)
+Sprints are stored in `.ticketbooth/sprints.yaml`.
 
-The burndown counts story points when tickets have them, and tickets otherwise.
+### From the web app
+
+1. On **Backlog**, choose **New sprint**
+2. Give it a name, a goal and, if you like, dates
+3. Drag tickets in, or select several and move them together
+4. **Start sprint**. The board now shows it
+5. **Complete sprint**. Unfinished tickets move to the next planned sprint, or to the backlog
+
+### From the command line
+
+```sh
+ticketbooth sprint create Sprint 5
+ticketbooth set TRL-3 sprint=1
+ticketbooth sprint start 1
+ticketbooth sprint complete 1     # unfinished tickets return to the backlog
+```
+
+A sprint started without dates runs 14 days from today.
+
+### Burndown
+
+On **Summary**, the burndown compares work left with a straight line to zero. It counts story points if any ticket in the sprint has them, and tickets otherwise. Epics are not counted.
 
 ## Links
 
-A link is stored on one ticket and shown on both, worded from each side.
+A link says how two tickets are related. It is stored on one ticket and shown on both, worded from each side.
 
-| Relationship | Seen from the other ticket |
-| --- | --- |
-| blocks | is blocked by |
-| depends on | is depended on by |
-| duplicates | is duplicated by |
-| clones | is cloned by |
-| causes | is caused by |
-| relates to | relates to |
+| Relationship | Seen from the other ticket | Use it when |
+| --- | --- | --- |
+| blocks | is blocked by | One must finish before the other can |
+| depends on | is depended on by | One needs the other's result |
+| duplicates | is duplicated by | The same work twice |
+| clones | is cloned by | Set automatically by Clone |
+| causes | is caused by | A bug traced to a change |
+| relates to | relates to | Worth reading together |
 
-Links can cross projects. Add them on the ticket page under **Linked issues**, or:
+Add a link on the ticket page under **Linked issues**, or:
 
 ```sh
 ticketbooth link TRL-3 "depends on" TRL-4
+ticketbooth unlink TRL-3 "depends on" TRL-4
 ```
 
-A ticket with `depends on` or `is blocked by` an unfinished ticket is marked as blocked on the board. This is a marker: it does not stop you moving it.
+Links can cross [projects](/docs/multiple-projects/).
+
+### Blocked badges
+
+A ticket that `depends on` or `is blocked by` an unfinished ticket shows **Blocked by** on the board, and the badge disappears when the other is done. It is a marker: it does not stop you moving the ticket. For a rule that refuses a move, use [workflow](/docs/workflow/) conditions.

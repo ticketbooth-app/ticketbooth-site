@@ -2,7 +2,9 @@
 
 It is meant for one person on their own machine. Anyone who can use your account can use it.
 
-It protects you from web pages and untrusted repositories:
+## What it protects against
+
+Web pages you visit and repositories you did not write are treated as untrusted:
 
 - Listens on `127.0.0.1` only
 - Refuses other host names, which blocks DNS rebinding
@@ -10,13 +12,20 @@ It protects you from web pages and untrusted repositories:
 - Loads no remote images, so opening a ticket or README calls no other server
 - Runs git with repository hooks and monitors turned off
 - Does not follow symlinks among ticket files
+- Checks project keys, so a config cannot write outside its folder
 - Stops long-running queries
+
+## What it does not protect against
+
+- Other people or programs already running as you
+- Secrets you write into tickets: they are plain text in your repository
+- Exposing the port yourself
 
 > Do not put it behind a public proxy or bind it to another address.
 
-## What is stored
+## An agent has your permissions
 
-Tickets are plain text in your repository. Do not write secrets in them.
+The MCP server offers no delete tool and records changes as `ai`, but an agent that can run commands can edit files like you can. Review its ticket changes as you review its code.
 
 ## Reporting a problem
 

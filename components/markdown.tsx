@@ -23,7 +23,7 @@ export function Markdown({ text }: { text: string }) {
           code: ({ className, children }) => {
             const value = String(children)
             const lang = className?.replace("language-", "")
-            if (lang || value.includes("\n")) return <Code lang={lang} code={value.replace(/\n$/, "")} />
+            if (lang || value.includes("\n")) return <Code lang={lang ?? "text"} code={value.replace(/\n$/, "")} />
             // `type:Bug` and `priority:High` render with the app's icons.
             const kind = value.match(/^(type|priority):(.+)$/)
             if (kind) return <Kind kind={kind[1] as "type" | "priority"} name={kind[2]} />

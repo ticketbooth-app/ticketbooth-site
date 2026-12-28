@@ -13,14 +13,24 @@ branding:
 
 | Field | Effect |
 | --- | --- |
-| `port` | Port for `serve`. `--port` wins |
+| `port` | Port for the app. `--port` wins |
 | `name` | Page title and sidebar name |
-| `logo`, `logoDark` | Logo for light and dark themes |
+| `logo`, `logoDark` | Logo for light and dark themes. One is enough |
 | `icon` | Browser tab icon |
-| `url` | Where the sidebar footer links |
+| `url` | Where the sidebar footer links. `http` or `https` |
 | `footer` | Line above the logo at the bottom of the sidebar |
 
-Image paths are relative to `~/.ticketbooth`, or absolute. Use svg, png, jpg, webp or ico. Reload the page to see a change. A value that is not valid is ignored with a warning.
+## Brand it in three steps
+
+```sh
+mkdir -p ~/.ticketbooth/brand
+cp logo.svg logo-dark.svg icon.png ~/.ticketbooth/brand/
+$EDITOR ~/.ticketbooth/config.yaml
+```
+
+Reload the page to see a change. Image paths are relative to `~/.ticketbooth`, or absolute. Use svg, png, jpg, webp or ico. A wide logo about 18 pixels high works best in the sidebar.
+
+A value that is not valid is ignored, with a warning in the terminal. A file that is not valid YAML means the defaults are used.
 
 ## Environment variables
 
@@ -29,6 +39,6 @@ Image paths are relative to `~/.ticketbooth`, or absolute. Use svg, png, jpg, we
 | `TICKETBOOTH_HOME` | Use another folder instead of `~/.ticketbooth` |
 | `TICKETBOOTH_QUERY_TIMEOUT` | Query time limit in milliseconds |
 
-## Project details
+## Project settings
 
-A project's name, type, stage (Building, Launch prep, Live, Paused, Dropped), next step and notes are in its own `config.json`, and editable on the Info tab.
+A project's name, type, stage, next step and notes are in its own [config.json](/docs/config/), and editable on the Info tab. They travel with the repository; the settings above stay on your machine.

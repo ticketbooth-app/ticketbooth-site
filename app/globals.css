@@ -152,3 +152,15 @@
   .md td { @apply border-t px-3 py-2 align-top; }
   .md aside { @apply bg-muted/50 flex gap-3 rounded-lg border px-4 py-3 text-sm; }
 }
+
+/* Syntax colours (highlight.js class names), readable on both themes. */
+:root { --hl-comment: #636b74; --hl-keyword: #8b3fb0; --hl-string: #1f6f43; --hl-number: #9a4d00; --hl-name: #1a5fb4; --hl-deleted: #b3261e; }
+.dark { --hl-comment: #929ba6; --hl-keyword: #d4a1ee; --hl-string: #8fd3a8; --hl-number: #f0b072; --hl-name: #8ab8f5; --hl-deleted: #f2918a; }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--hl-comment); }
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-section { color: var(--hl-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition { color: var(--hl-string); }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet, .hljs-variable, .hljs-template-variable { color: var(--hl-number); }
+.hljs-attr, .hljs-attribute, .hljs-title, .hljs-name, .hljs-type, .hljs-built_in, .hljs-link { color: var(--hl-name); }
+.hljs-deletion { color: var(--hl-deleted); }
+.hljs-section, .hljs-strong { font-weight: 600; }
+.hljs-emphasis { font-style: italic; }
