@@ -9,7 +9,7 @@ export const SITE = {
   description:
     "Agent-first ticket tracking: AI agents work tickets kept as YAML in your repo, and you steer from a local board.",
   /** Set this once the repository is public. Links and clone commands appear with it. */
-  repo: "",
+  repo: "https://github.com/ticketbooth-app/ticketbooth",
   /** Set to true only after `npm view ticketbooth` shows your own package. */
   published: false,
 }
