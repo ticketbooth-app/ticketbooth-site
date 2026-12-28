@@ -102,6 +102,10 @@ The simplest board there is:
 
 A column can hold several statuses; a drop picks the first one the workflow allows. A column over its `limit` is shaded. The Backlog column appears only when it has tickets.
 
+## Agents and the workflow
+
+Agents follow the same rules. `get_ticket` tells them which moves are allowed from where the ticket is, and what each one requires.
+
 ## Changing a live workflow
 
 Saving from the web app is refused if existing tickets would be left with a status, type, priority or severity that no longer exists. Move those tickets first:

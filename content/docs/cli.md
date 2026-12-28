@@ -85,6 +85,8 @@ Prints JSON, so it pipes into other tools. See [Queries and export](/docs/querie
 | Command | What it does |
 | --- | --- |
 | `serve [dir...] [--port N] [--no-open]` | Launch the app. This is the default command |
+| `next [--limit N]` | What to work on next |
+| `watch [--ignore ai]` | Print each ticket change as it happens |
 | `mcp [dir...]` | Start the MCP server on stdio |
 | `skill install [dir]` | Install the agent skill, by default in `~/.claude/skills` |
 | `--version`, `--help` | Version and help |

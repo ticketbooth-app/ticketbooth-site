@@ -8,7 +8,7 @@ Web pages you visit and repositories you did not write are treated as untrusted:
 
 - Listens on `127.0.0.1` only
 - Refuses other host names, which blocks DNS rebinding
-- Refuses cross-site requests to the data and query routes
+- Refuses cross-site requests to the data, query and live update routes
 - Loads no remote images, so opening a ticket or README calls no other server
 - Runs git with repository hooks and monitors turned off
 - Does not follow symlinks among ticket files

@@ -108,6 +108,8 @@ A file that cannot be read is skipped with a warning, and the rest keep working.
 
 > Prefer the web app, the CLI or MCP for changes. They keep ids unique, enforce the workflow, record history and stop two writers overwriting each other.
 
+Open pages in the app show a hand edit within a few seconds, and a connected agent is told about it.
+
 ## Ids
 
 Numbers go up and are never reused. Deleting the newest ticket writes `.ticketbooth/sequence` so its number is not handed out again. Commit that file too.

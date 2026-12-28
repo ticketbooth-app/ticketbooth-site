@@ -78,6 +78,10 @@ ticketbooth
 
 It starts on `http://127.0.0.1:4321` and opens in your browser. Leave the terminal running; press `Ctrl C` to stop.
 
+## Watch your agent work
+
+Keep the app open while an agent works. Cards move as it changes their status, and you can answer with a comment on the ticket, which the agent [hears about](/docs/ai-agents/).
+
 ## Move your first ticket
 
 Drag a card to **In Progress** on the board, or:

@@ -7,6 +7,8 @@ ticketbooth import --from docs      # one folder
 
 Run `ticketbooth init` first.
 
+An agent can do both steps with `init_project` and `import: true`.
+
 ## An example
 
 Given `todo.md`:

@@ -2,6 +2,10 @@
 
 Agents first: they can do the whole loop, from setting up a project to closing a ticket. The board and the command line are there for you to watch, plan and steer.
 
+## Does the board update by itself?
+
+Yes. Changes by agents, the command line, an editor or `git pull` appear without reloading, and moved cards are animated.
+
 ## Do I need git?
 
 No. Any folder works. Git is what lets you share and review tickets.

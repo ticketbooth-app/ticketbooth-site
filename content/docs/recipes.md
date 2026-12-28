@@ -14,6 +14,12 @@ ticketbooth query "select id, priority, title from tickets
     when 'Medium' then 2 when 'Low' then 3 else 4 end, rank limit 10"
 ```
 
+## Hand a task to an agent
+
+> "Take the next ticket. Move it to In Review when the tests pass, and wait for my answer."
+
+Review it on the board. Comment, or move it back to In Progress: the waiting agent picks that up.
+
 ## What is waiting on something?
 
 ```sh

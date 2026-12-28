@@ -27,6 +27,10 @@ A sprint started without dates runs 14 days from today.
 
 On **Summary**, the burndown compares work left with a straight line to zero. It counts story points if any ticket in the sprint has them, and tickets otherwise. Epics are not counted.
 
+### Sprints and agents
+
+While a sprint is active, `next_tickets` puts its tickets first, after work already started. Agents can create, start and complete sprints, and are told to start or complete one only when you ask.
+
 ## Links
 
 A link says how two tickets are related. It is stored on one ticket and shown on both, worded from each side.

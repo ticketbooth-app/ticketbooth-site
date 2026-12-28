@@ -15,6 +15,25 @@
 | `The query was stopped` | Narrow the query |
 | `The web app is not built` | Installed from source: run `pnpm build` in the ticketbooth folder |
 
+## The board does not update
+
+- A hidden tab pauses, and catches up when you return to it
+- Check that the project is on the board: changes to unwatched folders are not followed
+- Reload the page. If it then updates by itself, the app had been restarted
+- A browser keeps only a few live connections to one address. With many Ticketbooth windows visible at once, close some
+
+## Nothing moves, but pages change
+
+Your system is set to reduce motion.
+
+## The agent does not notice my changes
+
+An idle agent makes no calls, so it cannot be told. Ask it to use `wait_for_changes`, have it run `ticketbooth watch`, or start Claude Code with [channels](/docs/ai-agents/). An agent hears about the project it was started in.
+
+## The agent gets "Unrecognized key"
+
+It passed a field that does not exist, such as `labels` for `tags`. Nothing was saved. The tool's list of inputs names the right one.
+
 ## A project is missing
 
 - Run `ticketbooth projects`. A moved folder drops off: `remove` the old path and `add` the new one

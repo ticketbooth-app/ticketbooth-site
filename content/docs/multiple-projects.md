@@ -59,6 +59,8 @@ ticketbooth
 
 The home page shows every project with its progress and open tickets. Group by platform, type, stage or technology, filter, and search across all of them with `⌘K` or `Ctrl K`.
 
+Changes in any of them show on open pages as they happen.
+
 ## Work on one project
 
 ```sh
@@ -96,6 +98,10 @@ ticketbooth link WEB-4 "is blocked by" API-12
 ```
 
 The link is shown on both tickets, and `WEB-4` is marked blocked until `API-12` is done. When you open one project by folder, tickets from other projects are not loaded, so links to them are not shown.
+
+## Agents and many projects
+
+An agent started inside a project works on that one: its tools default to it, and it is told about changes there. Started anywhere else, it can name any project and hears about all of them.
 
 ## Questions across projects
 

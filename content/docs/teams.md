@@ -24,6 +24,8 @@ ticketbooth comment API-12 "Added rate limiting; covered by tests"
 ticketbooth move API-12 In Review
 ```
 
+`git pull` updates the board while it is open, and a connected agent is told what changed.
+
 ## Assign work
 
 ```sh
