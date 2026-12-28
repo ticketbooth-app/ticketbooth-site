@@ -1,31 +1,30 @@
-import { Geist, Geist_Mono, Oxanium, Nunito_Sans } from "next/font/google"
-
-import "./globals.css"
+import type { Metadata } from "next"
+import { JetBrains_Mono, Nunito_Sans, Oxanium } from "next/font/google"
+import { Footer, Header } from "@/components/chrome"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { SITE } from "@/lib/site"
+import { cn } from "@/lib/utils"
+import "./globals.css"
 
-const nunitoSansHeading = Nunito_Sans({subsets:['latin'],variable:'--font-heading'});
+const body = Nunito_Sans({ subsets: ["latin"], variable: "--font-heading" })
+const display = Oxanium({ subsets: ["latin"], variable: "--font-sans" })
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
-const oxanium = Oxanium({subsets:['latin'],variable:'--font-sans'})
+export const metadata: Metadata = {
+  title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s · ${SITE.name}` },
+  description: SITE.description,
+  openGraph: { title: SITE.name, description: SITE.description, type: "website" },
+}
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", oxanium.variable, nunitoSansHeading.variable)}
-    >
+    <html lang="en" suppressHydrationWarning className={cn("antialiased", body.variable, display.variable, mono.variable, "font-sans")}>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Header />
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )

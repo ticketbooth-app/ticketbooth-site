@@ -1,21 +1,13 @@
-# Next.js template
+# ticketbooth website
 
-This is a Next.js template with shadcn/ui.
+Landing page and documentation for ticketbooth.
 
-## Adding components
-
-To add components to your app, run the following command:
-
-```bash
-npx shadcn@latest add button
+```sh
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # static site in out/
 ```
 
-This will place the ui components in the `components` directory.
-
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
-```
+- Docs are markdown in `content/docs/`; the order and icons are in `lib/site.ts`.
+- Set `repo` and `published` in `lib/site.ts` before launch.
+- Screenshots in `public/screens/` show made-up demo projects. Never capture real ones.
